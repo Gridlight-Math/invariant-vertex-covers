@@ -1,0 +1,151 @@
+# Private review draft. UNDECIDED is an intentional non-SPDX placeholder. No grant of rights.
+version: v0.4
+project:
+  name: Sharp bounds for invariant and integer vertex covers at fixed group order
+  description: How much does symmetry increase the minimum size of a vertex cover? We formalize the fixed-order
+    bounds and equality examples from Theorem 1 of the cited preprint. In a finite r-partite hypergraph
+    with at least one edge and no empty edges, write τ for the minimum cover size, τ_G for the minimum
+    size of a cover invariant under a group G of order N preserving each part, and τ_N for the minimum
+    total weight of a nonnegative integer labeling with weight at least N on each edge. For r ≥ 3 and
+    N ≥ 2 put s = ⌈2(N−1)/r⌉, B = rs−N+1 and D = rs(s+1). We prove D τ_G ≤ 2NB τ and D τ ≤ 2B τ_N. Both
+    bounds can be attained, even on r-uniform examples. The invariant bound can be attained by a free
+    cyclic action. The two existence claims allow different examples. The formalization does not impose
+    a girth or degree condition.
+  authors:
+  - Ce Shen
+  responsible_maintainers:
+  - Ce Shen
+  license: UNDECIDED
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C65
+  - 05C35
+  - 05C25
+sources:
+- title: Invariant vertex covers at fixed group order and large girth
+  authors:
+  - Ce Shen
+  id: hexagon:2612.13464v1
+  location: https://hexagonmath.org/2612.13464v1
+  type: paper
+  relationship: formalizes
+  license: HEX 1.0
+  note: Ce Shen is the contributor credited by Hexagon. This project covers the two fixed-order bounds
+    and their attainment in Theorem 1, before the large-girth step.
+- title: Invariant covers of multipartite hypergraphs
+  authors:
+  - Anton A. Klyachko
+  - Mikhail S. Terekhov
+  id: arXiv:2602.10849v2
+  relationship: background
+  type: paper
+  note: The multipartite bound and the question in Section 4 motivate the source.
+- title: On a theorem of Lovász on covers in r-partite hypergraphs
+  authors:
+  - R. Aharoni
+  - R. Holzman
+  - M. Krivelevich
+  id: doi:10.1007/BF01844843
+  relationship: background
+  type: paper
+  note: Threshold rounding and extremal examples used in the source paper.
+- title: An algorithmic solution to the Blotto game using multi-marginal couplings
+  authors:
+  - Vianney Perchet
+  - Philippe Rigollet
+  - Thibaut Le Gouic
+  id: arXiv:2202.07318v2
+  relationship: background
+  type: paper
+  note: Discrete joint mixability in the source's upper-bound argument.
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.13464v1/files
+  relationship: builds-on
+  note: The proof development ports Cycle, Mix, General, Sharp and Upper from the preprint's Lean 4.24.0
+    supplement. The port adds a separate statement module and proofs suitable for comparison across modules.
+status:
+  scope: Finite r-partite hypergraphs with at least one edge and no empty edge. Edges may miss parts.
+    The action preserves each part and need not be faithful. The targets give two cross-multiplied inequalities
+    and their attainment. They omit the assertions about arbitrarily large Berge girth and bounded degree.
+    They do not address minimum order, optimality for every prescribed group, transfer or stability.
+    The proof counts refer to the Solution development. The separate Challenge contains three intentional
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: GridLab
+    tool_setup: Chengzhou is the project alias for this role. Mathematical investigation, literature
+      searches, proof development and drafting. Coordinated the port to Lean 4.37.1, preparation of the
+      separate Challenge and local checks.
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: GridLab
+    tool_setup: Zhiheng is the project alias for this role. Contributed to the original Lean implementation,
+      reviewed the three target statements, recomputed finite examples and corrected a diagnostic test
+      for expected rejections. Ran both sandboxed checks in a separate local environment. This review
+      shares an AI system with the original implementation.
+  - method: agent
+    models:
+    - Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata
+    framework: GridLab
+    tool_setup: Sparkle is the project alias for this role. Reviewed selected statements and tested small
+      examples in two rounds of one local session followed by a feedback round. This review was not fully
+      blind and did not certify the Lean proofs.
+  notes: Ce Shen directed GridLab, an independent research project, provided computing resources, coordinated
+    access to the literature, set review priorities and commissioned checks across computing environments.
+    AI systems led the mathematical investigation, proof development, Lean implementation and writing.
+    Ce Shen's role was project direction and oversight. No claim is made that he personally wrote the
+    Lean proofs or verified the theorems and their formalizations. The original preprint also benefited
+    from two local Qwen3.8-Flash-Next configurations. Sparkle proposed the odd-path example. Lingyi proposed
+    the even-cycle example and independently recomputed invariant cover numbers for two examples involving
+    groups of order nine. These contributions concern other parts of the paper and are outside the three
+    targets in this project.
+fidelity:
+  divergences: The three targets cover the numerical bounds and attainment in Theorem 1 before the large-girth
+    construction. The targets express the inequalities and attainment after clearing positive denominators.
+    The maximum of a set of real ratios is not a separate Lean declaration. Vertex lists are complete
+    and duplicate-free. Each edge has distinct vertices. Listing the same edge more than once leaves
+    the constraints unchanged.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI ChatGPT (GridLab internal statement review)
+  - OpenAI Codex (internal statement and finite checks, prior implementation role)
+  - Sparkle, Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata (internal examples and scope)
+  notes: Internal AI reviewers checked how the three declarations correspond to the preprint. Two sandboxed
+    Lean 4.37.1 Comparator runs on one workstation accepted all three targets. One used an installed
+    toolchain and the other a fresh extraction of the same release. All seven stages and all three kernel
+    checks (Lean default, nanoda and con-ron) succeeded in both runs. Each Solution target depends only
+    on propext, Classical.choice and Quot.sound. The three intentional placeholders occur only in Challenge.
+    No external peer review, independent human verification or Palomar registration is claimed.
+alignment:
+  namespace: Upper
+  statements:
+  - source: Theorem 1, inequality for integer covers
+    lean: Upper.ordinary_scaled
+    module: Upper
+    status: proved
+    note: Here τ_N counts nonnegative integer multiplicities. Multiply by N and divide by D τ_N to recover
+      the second ratio bound, where D = rs(s+1).
+  - source: Theorem 1, inequality for invariant covers
+    lean: Upper.invariant_scaled
+    module: Upper
+    status: proved
+    note: Arbitrary part-preserving group action of order N.
+  - source: Theorem 1, attainment before the large-girth step
+    lean: Upper.sharp_attained
+    module: Upper
+    status: proved
+    note: Full mode gives r-uniform examples. In compact mode the specified part sizes and minima imply
+      that each example has an edge missing a part. Neither mode asserts large girth.
