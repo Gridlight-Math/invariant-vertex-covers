@@ -1,21 +1,19 @@
-# Private review draft. UNDECIDED is an intentional non-SPDX placeholder. No grant of rights.
 version: v0.4
 project:
   name: Sharp bounds for invariant and integer vertex covers at fixed group order
-  description: How much does symmetry increase the minimum size of a vertex cover? We formalize the fixed-order
-    bounds and equality examples from Theorem 1 of the cited preprint. In a finite r-partite hypergraph
-    with at least one edge and no empty edges, write τ for the minimum cover size, τ_G for the minimum
-    size of a cover invariant under a group G of order N preserving each part, and τ_N for the minimum
-    total weight of a nonnegative integer labeling with weight at least N on each edge. For r ≥ 3 and
-    N ≥ 2 put s = ⌈2(N−1)/r⌉, B = rs−N+1 and D = rs(s+1). We prove D τ_G ≤ 2NB τ and D τ ≤ 2B τ_N. Both
-    bounds can be attained, even on r-uniform examples. The invariant bound can be attained by a free
-    cyclic action. The two existence claims allow different examples. The formalization does not impose
-    a girth or degree condition.
+  description: How much can requiring symmetry increase the minimum size of a vertex cover? For finite r-partite
+    hypergraphs with at least one edge and no empty edges, consider groups of order N acting by automorphisms
+    that preserve each part. For every r ≥ 3 and N ≥ 2, the exact maximum of the invariant cover number divided
+    by the ordinary cover number is NB/W, where s = ⌈2(N−1)/r⌉, B = rs−N+1 and W = rs(s+1)/2. A free cyclic
+    action attains it. The same maximum holds for N times the ordinary cover number divided by the minimum
+    total nonnegative integer vertex weight giving each edge weight at least N. Both problems admit r-uniform
+    equality examples, which may differ. The three Lean targets formalize the two bounds and their attainment
+    in Theorem 1 of the cited preprint, without the girth and degree conclusions.
   authors:
   - Ce Shen
   responsible_maintainers:
   - Ce Shen
-  license: UNDECIDED
+  license: Apache-2.0
 classification:
   arxiv:
   - math.CO
@@ -32,8 +30,8 @@ sources:
   type: paper
   relationship: formalizes
   license: HEX 1.0
-  note: Ce Shen is the contributor credited by Hexagon. This project covers the two fixed-order bounds
-    and their attainment in Theorem 1, before the large-girth step.
+  note: Ce Shen is the contributor credited by Hexagon. This project covers the two fixed-order bounds and
+    their attainment in Theorem 1, before the large-girth step.
 - title: Invariant covers of multipartite hypergraphs
   authors:
   - Anton A. Klyachko
@@ -63,15 +61,14 @@ sources:
 related_formalizations:
 - id: https://hexagonmath.org/src/2612.13464v1/files
   relationship: builds-on
-  note: The proof development ports Cycle, Mix, General, Sharp and Upper from the preprint's Lean 4.24.0
-    supplement. The port adds a separate statement module and proofs suitable for comparison across modules.
+  note: The proof development ports Cycle, Mix, General, Sharp and Upper from the preprint's Lean 4.24.0 supplement.
+    The port adds a separate statement module and proofs suitable for comparison across modules.
 status:
-  scope: Finite r-partite hypergraphs with at least one edge and no empty edge. Edges may miss parts.
-    The action preserves each part and need not be faithful. The targets give two cross-multiplied inequalities
-    and their attainment. They omit the assertions about arbitrarily large Berge girth and bounded degree.
-    They do not address minimum order, optimality for every prescribed group, transfer or stability.
-    The proof counts refer to the Solution development. The separate Challenge contains three intentional
-    placeholders.
+  scope: Finite r-partite hypergraphs, r ≥ 3, N ≥ 2. At least one edge is required and every edge is nonempty.
+    Parts may be empty. An edge meets each part at most once and may miss parts. Actions preserve parts and
+    need not be faithful. The targets cover both inequalities and their attainment. They omit the girth and
+    degree conclusions, minimum vertex counts, optimality for every prescribed group, transfer and stability.
+    The proof counts refer to Solution. Challenge has three intentional placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -84,17 +81,17 @@ automation:
     models:
     - OpenAI ChatGPT
     framework: GridLab
-    tool_setup: Chengzhou is the project alias for this role. Mathematical investigation, literature
-      searches, proof development and drafting. Coordinated the port to Lean 4.37.1, preparation of the
-      separate Challenge and local checks.
+    tool_setup: Chengzhou is the project alias for this role. Mathematical investigation, literature searches,
+      proof development and drafting. Coordinated the port to Lean 4.37.1, preparation of the separate Challenge
+      and local checks.
   - method: agent
     models:
     - OpenAI Codex
     framework: GridLab
     tool_setup: Zhiheng is the project alias for this role. Contributed to the original Lean implementation,
-      reviewed the three target statements, recomputed finite examples and corrected a diagnostic test
-      for expected rejections. Ran both sandboxed checks in a separate local environment. This review
-      shares an AI system with the original implementation.
+      reviewed the three target statements, recomputed finite examples and corrected a diagnostic test for
+      expected rejections. Ran both sandboxed checks in a separate local environment. This review shares an
+      AI system with the original implementation.
   - method: agent
     models:
     - Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata
@@ -102,32 +99,33 @@ automation:
     tool_setup: Sparkle is the project alias for this role. Reviewed selected statements and tested small
       examples in two rounds of one local session followed by a feedback round. This review was not fully
       blind and did not certify the Lean proofs.
-  notes: Ce Shen directed GridLab, an independent research project, provided computing resources, coordinated
-    access to the literature, set review priorities and commissioned checks across computing environments.
-    AI systems led the mathematical investigation, proof development, Lean implementation and writing.
-    Ce Shen's role was project direction and oversight. No claim is made that he personally wrote the
-    Lean proofs or verified the theorems and their formalizations. The original preprint also benefited
-    from two local Qwen3.8-Flash-Next configurations. Sparkle proposed the odd-path example. Lingyi proposed
-    the even-cycle example and independently recomputed invariant cover numbers for two examples involving
-    groups of order nine. These contributions concern other parts of the paper and are outside the three
-    targets in this project.
+  notes: Ce Shen directed GridLab, the research project at Gridlight Math Lab, provided computing resources,
+    coordinated access to the literature, set review priorities and commissioned checks across computing environments.
+    AI systems led the mathematical investigation, proof development, Lean implementation and writing. Ce
+    Shen's role was project direction and oversight. No claim is made that he personally wrote the Lean proofs
+    or verified the theorems and their formalizations. The original preprint also benefited from two local
+    Qwen3.8-Flash-Next configurations. Sparkle proposed the odd-path example. Lingyi proposed the even-cycle
+    example and independently recomputed invariant cover numbers for two examples involving groups of order
+    nine. These contributions concern other parts of the paper and are outside the three targets in this project.
 fidelity:
   divergences: The three targets cover the numerical bounds and attainment in Theorem 1 before the large-girth
-    construction. The targets express the inequalities and attainment after clearing positive denominators.
-    The maximum of a set of real ratios is not a separate Lean declaration. Vertex lists are complete
-    and duplicate-free. Each edge has distinct vertices. Listing the same edge more than once leaves
-    the constraints unchanged.
+    construction. They use integer inequalities with positive denominators cleared. The maxima of the real
+    ratios follow by arithmetic. The two witnesses may differ. The construction uses a cyclic lift, but the
+    compared statement only requires the listed properties of the witnesses. Vertex lists are complete and
+    duplicate-free. Vertices within each edge are distinct. Repeated listings of an edge leave the constraints
+    unchanged.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI ChatGPT (GridLab internal statement review)
   - OpenAI Codex (internal statement and finite checks, prior implementation role)
   - Sparkle, Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata (internal examples and scope)
-  notes: Internal AI reviewers checked how the three declarations correspond to the preprint. Two sandboxed
-    Lean 4.37.1 Comparator runs on one workstation accepted all three targets. One used an installed
-    toolchain and the other a fresh extraction of the same release. All seven stages and all three kernel
-    checks (Lean default, nanoda and con-ron) succeeded in both runs. Each Solution target depends only
-    on propext, Classical.choice and Quot.sound. The three intentional placeholders occur only in Challenge.
+  notes: Internal AI reviewers compared the three declarations with the preprint. Two sandboxed Lean 4.37.1
+    Comparator runs on one workstation accepted all three targets with the same seven Lean sources and four
+    proof configuration files as this project. One used an installed toolchain and the other a fresh extraction
+    of the same release. Both checked all seven stages and used an augmented local configuration for the Lean
+    default kernel, NanoDa and con-ron. All checks in those two runs succeeded. Each Solution target depends
+    only on propext, Classical.choice and Quot.sound. The three intentional placeholders occur only in Challenge.
     No external peer review, independent human verification or Palomar registration is claimed.
 alignment:
   namespace: Upper
@@ -136,16 +134,18 @@ alignment:
     lean: Upper.ordinary_scaled
     module: Upper
     status: proved
-    note: Here τ_N counts nonnegative integer multiplicities. Multiply by N and divide by D τ_N to recover
-      the second ratio bound, where D = rs(s+1).
+    note: Each vertex can carry any nonnegative integer multiplicity. With W = rs(s+1)/2, Lean states 2Wτ
+      ≤ 2Bτ_N.
   - source: Theorem 1, inequality for invariant covers
     lean: Upper.invariant_scaled
     module: Upper
     status: proved
-    note: Arbitrary part-preserving group action of order N.
+    note: Lean states 2Wτ_G ≤ 2NBτ for every part-preserving group action of order N, including nonfaithful
+      actions.
   - source: Theorem 1, attainment before the large-girth step
     lean: Upper.sharp_attained
     module: Upper
     status: proved
-    note: Full mode gives r-uniform examples. In compact mode the specified part sizes and minima imply
-      that each example has an edge missing a part. Neither mode asserts large girth.
+    note: The base F satisfies τ(F) = B and τ_N(F) = W. The cyclic example L has τ(L) = W and τ_{C_N}(L) =
+      NB. In full mode both are r-uniform. Compact mode has s and Ns vertices per part, respectively, forcing
+      each example to have an edge missing a part. Neither mode requires large girth.
