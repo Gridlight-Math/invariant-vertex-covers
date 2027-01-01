@@ -1,45 +1,81 @@
 # Sharp bounds for invariant and integer vertex covers at fixed group order
 
-**Ce Shen** · [ORCID 0009-0005-7468-0103](https://orcid.org/0009-0005-7468-0103) · GridLab
+**Ce Shen** · [ORCID](https://orcid.org/0009-0005-7468-0103) · Gridlight Math Lab
 
-Private review draft. The proposed sole human author and responsible maintainer is Ce Shen. No licence has been selected for this draft.
+How much larger can a minimum vertex cover become if it must respect a group of symmetries?
+For a three-partite hypergraph and a group of order nine preserving each part, the largest possible factor is **10/7**. A cyclic example on 270 vertices has an ordinary cover number of 63 and an invariant cover number of 90.
 
-## Result
+This Lean 4 project formalizes the two numerical bounds and their attainment in Theorem 1 of [*Invariant vertex covers at fixed group order and large girth*](https://hexagonmath.org/2612.13464v1) (Ce Shen, Hexagon v1). It gives the exact factor for every number of parts $r \ge 3$ and group order $N \ge 2$.
 
-How much does symmetry increase the minimum size of a vertex cover? We formalize the fixed-order bounds and equality examples from Theorem 1 of the cited preprint. In a finite r-partite hypergraph with at least one edge and no empty edges, write τ for the minimum cover size, τ_G for the minimum size of a cover invariant under a group G of order N preserving each part, and τ_N for the minimum total weight of a nonnegative integer labeling with weight at least N on each edge. For r ≥ 3 and N ≥ 2 put s = ⌈2(N−1)/r⌉, B = rs−N+1 and D = rs(s+1). We prove D τ_G ≤ 2NB τ and D τ ≤ 2B τ_N. Both bounds can be attained, even on r-uniform examples. The invariant bound can be attained by a free cyclic action. The two existence claims allow different examples. The formalization does not impose a girth or degree condition.
+[Statements](Challenge.lean#L232) · [Proofs](Upper.lean#L301) · [Comparison targets](comparator.json) · [Sources and review](formalization.yaml)
 
-The [source preprint](https://hexagonmath.org/2612.13464v1) uses the same three minima. A cover meets every edge. An invariant cover contains entire vertex orbits. Each edge uses at most one vertex from each part and may miss parts. The action need not be faithful.
+## The two covering problems
 
-| Compared Lean declaration | Claim |
-|---|---|
-| `Upper.ordinary_scaled` | D τ ≤ 2B τ_N. A vertex may contribute more than one unit. |
-| `Upper.invariant_scaled` | D τ_G ≤ 2NB τ. N is the order of the group. The action may have a kernel. |
-| `Upper.sharp_attained` | Each bound has equality witnesses for all admissible r and N. The full mode requires r-uniform edges. The compact mode has fewer vertices per part. Its specified minima force at least one edge in each example to miss a part. |
+Let $H$ be a finite hypergraph with at least one edge and no empty edges. Its vertices are partitioned into $r$ parts, some possibly empty. Each edge meets each part at most once and may miss parts. A group $G$ of order $N$ acts by automorphisms preserving each part. The action may have a kernel.
 
-To see the compact-mode restriction, observe that B > s since (r−1)s ≥ 2(r−1)(N−1)/r > N−1. If all edges met every part, one part alone would give a cover of size s in the base example and an invariant cover of size Ns in the cyclic example. These costs fall below B and NB, respectively. This is a consequence of the reported minima. It does not force unequal edge lengths. For instance, with r = 3 and N = 2, a triangle and a six-cycle with the half-turn action can both use only two-vertex edges.
+- $\tau$ is the minimum size of a vertex set that meets every edge.
+- $\tau_G$ is the minimum size of such a set that is also a union of $G$-orbits.
+- $\tau_N$ is the minimum total weight of nonnegative integer vertex labels whose sum on every edge is at least $N$. One vertex may contribute several units.
 
-The integer bound gives N τ / τ_N ≤ 2NB / D. The invariant bound gives τ_G / τ ≤ 2NB / D. The edge assumptions ensure the denominators are positive. These ratio statements explain the connection with the paper. The Lean declarations themselves avoid division in the inequalities.
+Write
 
-The witnesses impose no girth or degree constraint. No claim is made here about minimum vertex counts, prescribed noncyclic groups, transfer or stability. The paper discusses earlier work by Klyachko and Terekhov, Aharoni, Holzman and Krivelevich, and Perchet, Rigollet and Le Gouic. The references and their roles appear in the metadata.
+$$
+s=\left\lceil\frac{2(N-1)}{r}\right\rceil,\qquad
+B=rs-N+1,\qquad W=\frac{rs(s+1)}{2}.
+$$
 
-## People and tools
+The ratios $N\tau/\tau_N$ and $\tau_G/\tau$ have the same maximum, $NB/W$. The first maximum ranges over hypergraphs. The second also ranges over groups of order $N$ and their part-preserving actions. Different examples may attain the two maxima.
 
-Ce Shen directed GridLab, an independent research project, provided computing resources, coordinated access to the literature, set review priorities and commissioned checks across computing environments. AI systems led the mathematical investigation, proof development, Lean implementation and writing. Ce Shen's role was project direction and oversight. No claim is made that he personally wrote the Lean proofs or verified the theorems and their formalizations.
+| Lean declaration | Mathematical content |
+| --- | --- |
+| [`Upper.ordinary_scaled`](Upper.lean#L301) | $W\tau \le B\tau_N$ for every such hypergraph. |
+| [`Upper.invariant_scaled`](Upper.lean#L306) | $W\tau_G \le NB\tau$ for every such action. |
+| [`Upper.sharp_attained`](Upper.lean#L356) | For every admissible pair $(r,N)$, both bounds are attained. A free cyclic action attains the invariant bound. |
 
-The following names are internal aliases for AI roles. They are listed here for attribution.
+Lean states the inequalities with both sides multiplied by two. The edge assumptions make the denominators positive. The maximum statements follow from the bounds and equality examples.
 
-- **Chengzhou** (OpenAI ChatGPT). Mathematical investigation, literature searches, proof development and drafting. Coordinated the port to Lean 4.37.1, preparation of the separate Challenge and local checks.
-- **Zhiheng** (OpenAI Codex). Contributed to the original Lean implementation, reviewed the three target statements, recomputed finite examples and corrected a diagnostic test for expected rejections. Ran both sandboxed checks in a separate local environment. This review shares an AI system with the original implementation.
-- **Sparkle** (Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata). Reviewed selected statements and tested small examples in two rounds of one local session followed by a feedback round. This review was not fully blind and did not certify the Lean proofs.
+## Why the same constant appears
 
-The original preprint also benefited from two local Qwen3.8-Flash-Next configurations. Sparkle proposed the odd-path example. Lingyi proposed the even-cycle example and independently recomputed invariant cover numbers for two examples involving groups of order nine. These contributions concern other parts of the paper and are outside the three targets in this project.
+The [cyclic lift](Cycle.lean#L654) replaces each vertex of a base hypergraph $F$ by exactly $N$ copies. A cyclic group rotates the copies. A cover respecting this rotation selects whole fibres, so the invariant cost on the lift $L$ is $N\tau(F)$. The construction makes the ordinary cost on $L$ equal to $\tau_N(F)$. Thus the integer ratio on $F$ becomes the symmetry ratio on $L$.
 
-## Checking the proof
+In [the equality construction](Sharp.lean), the base has cover number $B$ and integer cost $W$. With `full = true`, every edge has size $r$. Each part of the base has $B$ vertices, and each part of the lift has $NB$. With `full = false`, these sizes are $s$ and $Ns$. Since $B>s$, each example in this smaller construction must have an edge missing a part. Otherwise a single part would give a cheaper cover.
 
-The project uses only Lean 4.37.1 and its standard library. It ports five modules of the [earlier Lean supplement](https://hexagonmath.org/src/2612.13464v1/files). Read Challenge.lean first. Its three intentional theorem placeholders mark the statements to be compared. Solution.lean imports the completed proofs in Upper and its dependencies. The two sides have the same declaration names and should be built as separate modules.
+The three-part question in [Klyachko and Terekhov, §4](https://arxiv.org/abs/2602.10849v2) asks whether the factor can approach $3/2$. Taking $N=3k+1$ for positive integers $k$ gives $(3k+1)/(2k+1)$, which tends to $3/2$. This limit follows from the formula and is outside the three comparison targets.
 
-Run `lake build` in a fresh copy of the project with the pinned toolchain installed. Expect three placeholder warnings in Challenge and none in the proof modules. The build alone does not check agreement between the two sides.
+**Scope.** The targets establish existence of equality examples, including the 270-vertex example. They do not establish minimality of that example or attainment for a prescribed noncyclic group. The paper's large-girth and bounded-degree construction, transfer theorem and stability results are outside this comparison.
 
-Internal AI reviewers checked how the three declarations correspond to the preprint. Two sandboxed Lean 4.37.1 Comparator runs on one workstation accepted all three targets. One used an installed toolchain and the other a fresh extraction of the same release. All seven stages and all three kernel checks (Lean default, nanoda and con-ron) succeeded in both runs. Each Solution target depends only on propext, Classical.choice and Quot.sound. The three intentional placeholders occur only in Challenge. No external peer review, independent human verification or Palomar registration is claimed.
+## Reproduce the checks
 
-The checks refer to the seven Lean sources and four configuration files of the frozen project. This review copy revises the documentation and metadata. The separate product inequality is outside this project.
+The project uses [Lean 4.37.1](lean-toolchain) and its standard library. The [Lake manifest](lake-manifest.json) has no external packages. Use a fresh checkout for each of the following checks.
+
+**Build.** From the repository root run
+
+```sh
+lake build
+```
+
+Expect three `sorry` warnings in [Challenge.lean](Challenge.lean). These placeholders mark the statements for comparison. [Solution.lean](Solution.lean) imports the completed proofs from [Upper.lean](Upper.lean). The two modules use the same declaration names and are built separately.
+
+**Compare.** On Linux, as an unprivileged user with working bubblewrap, start from a second clean checkout with no `.lake` directory and run
+
+```sh
+lake comparator --config comparator.json --json
+```
+
+Check for exit code 0, `judgement` equal to `accepted` and `sandboxed` equal to `true`. This checks statement agreement, allowed axioms and the default kernel. A successful build alone does not compare the statements. The three permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+## Provenance and review
+
+This project ports five modules from the [Lean 4.24.0 supplement](https://hexagonmath.org/src/2612.13464v1/files) and adds a separate statement module. The [metadata](formalization.yaml) records the prior work, the translation of the three statements and the review process.
+
+Ce Shen directed GridLab, the research project at Gridlight Math Lab, provided computing resources, coordinated literature access and commissioned checks across environments. He is the responsible maintainer. AI systems led the mathematical investigation, proof development, Lean implementation and writing. The project does not claim independent human verification of the proofs.
+
+- **Chengzhou** (OpenAI ChatGPT) investigated the mathematics, searched the literature, developed proofs and drafted the text. It coordinated the Lean port and statement extraction.
+- **Zhiheng** (OpenAI Codex) contributed to the original Lean implementation, reviewed the statements, recomputed examples, fixed a diagnostic test and ran the sandboxed checks. The implementation and review roles overlapped.
+- **Sparkle** (Qwen) reviewed selected statements and tested small examples. Its review included feedback. Sparkle's odd-path example and **Lingyi**'s even-cycle example and order-nine computations concern other parts of the preprint.
+
+Two internal sandboxed runs on one workstation checked the same seven Lean files and four build and comparison files. Both used Lean 4.37.1 with the default kernel, NanoDa and con-ron. These runs used an augmented local configuration for the extra kernels. The review was internal and AI-assisted. No external peer review or registry endorsement is claimed.
+
+## License
+
+The code and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). The [Hexagon deposit](https://hexagonmath.org/2612.13464v1) retains its [HEX 1.0 distribution terms](https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/). The repository license leaves the terms of cited works and dependencies unchanged.
